@@ -1,6 +1,6 @@
 # Markdown Lint gate (`npm run lint:md`, .github/workflows/markdownlint-cli2.yml)
-# for first-party markdown: README.md, CONTRIBUTING.md, .github/**, src/**, and
-# the pages edited here under docs/content/community/.
+# for first-party markdown: README.md, CONTRIBUTING.md, .github/**, runbooks/**,
+# changelog.d/**, src/**, and the pages edited here under docs/content/community/.
 #
 # Every markdownlint default rule applies (#1082), so broken in-page anchors
 # (MD051), duplicate headings (MD024), repeated blank lines (MD012), missing

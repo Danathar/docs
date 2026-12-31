@@ -22,8 +22,8 @@ the test asserts the checkable facts the runbook states — workflow names
 and triggers, alert names and thresholds, script paths, env var names, log
 strings — against the file that defines them, so the next change to the
 deploy, the alerts or the relay fails the build instead of drifting
-silently (hivecommons/docs#966; the earlier drift in #765, #870 and after
-#890 was all found by hand).
+silently (hivecommons/docs#966; the earlier drift in #765, #870 and
+after #890 was all found by hand).
 
 - [site-rollback.md](site-rollback.md) —
   `src/__tests__/runbooks/site-rollback.consistency.test.ts`

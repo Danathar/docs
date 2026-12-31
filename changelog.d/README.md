@@ -17,7 +17,7 @@ the record users see cannot fall indefinitely behind the changes that ship.
   `changed`, `deprecated`, `removed`, `fixed`, `security`, and `<slug>` is
   lowercase `[a-z0-9-]` — a PR/issue number, a short slug, or both:
   `fixed-162-release-channels-raw-markdown.md`.
-- **Content:** the entry itself — one or more `- ` bullets (two-space
+- **Content:** the entry itself — one or more `-` bullets (two-space
   continuation lines are fine), ending in a newline. No headings and no bare
   prose: the roll-up owns the `###` headings, your file is the bullet.
 - **What qualifies:** user-visible features, fixes, security changes,

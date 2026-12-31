@@ -54,8 +54,8 @@ above. The two report files are not gitignored; delete `npm-audit.json` and
 
 The Markdown Lint gate (`npm run lint:md`) applies every markdownlint default
 rule to first-party markdown — `README.md`, `CONTRIBUTING.md`, `.github/`,
-`src/` and `docs/content/community/` — with the exceptions listed, each with
-its reason, in the root `.markdownlint.yaml`. A broken in-page anchor link
+`runbooks/`, `changelog.d/`, `src/` and `docs/content/community/` — with the
+exceptions listed, each with its reason, in the root `.markdownlint.yaml`. A broken in-page anchor link
 (MD051) or a repeated sibling heading (MD024) fails the PR. Synced project
 pages under `docs/content/` are checked only for the two fence rules in
 `docs/content/.markdownlint.yaml`; fix anything else in their source
