@@ -1,5 +1,6 @@
-- The README, CONTRIBUTING and the `sync-skin-schema` header no longer claim a
-  failed prebuild sync always fails the build: `sync-skin-schema.ts` and
-  `sync-builtin-skins.ts` keep their committed artifacts and exit 0 on any
-  fetch failure, so `DOCS_SYNC_OPTIONAL=1` changes behavior only for the
-  other sync steps (hivecommons/docs#1090).
+- README "How content is sourced", CONTRIBUTING's offline note, the
+  `sync-skin-schema.ts` header and the site-rollback runbook's CI note
+  claimed a failed prebuild sync fails `npm run build` unless
+  `DOCS_SYNC_OPTIONAL=1` is set; the skin-schema and built-in-skins steps
+  actually fall back to their committed artifacts on their own, so those
+  documents now state the exception (hivecommons/docs#1090).
