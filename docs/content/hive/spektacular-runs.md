@@ -11,8 +11,7 @@ lease, with a human checkpoint between stages. Spek owns the artifacts
 (`.spektacular/specs/…`, `.spektacular/plans/…`); Hive owns the workflow (who
 holds the lease, when a stage is finished, when the next one is released).
 
-This guide covers the Hive **v5** branch. The stage runner is OFF by default and
-existing direct-fix behaviour is unchanged until you turn it on.
+> **Which Hive does this document?** This guide tracks the current **Hive `v6` branch** — the active release line (`v5` and `v4` are frozen; see [Release channels](release-channels.md)). The stage runner is OFF by default and existing direct-fix behaviour is unchanged until you turn it on.
 
 ## What you get
 
@@ -28,7 +27,7 @@ enforces that.
 
 ## Prerequisites
 
-1. **A Hive v5 hub** running at ACMM L3 or higher (you need agents that can
+1. **A Hive v6 hub** running at ACMM L3 or higher (you need agents that can
    claim work). See [Getting Started](/docs/hive/getting-started).
 2. **The `spektacular` binary reachable by the hub process.**
    Spek is **not** baked into the Hive image. Install it where the hub
@@ -208,7 +207,7 @@ The Runs card on the dashboard and `!runs` in chat show the same data.
 
 ## Reference
 
-- [Spektacular stage runner](https://github.com/hivecommons/hive/blob/v5/src/docs/spektacular.md) — the full contract, receipt shape and fake-CLI scenarios
-- [Runs](https://github.com/hivecommons/hive/blob/v5/src/docs/runs.md) — `/api/runs`, checkpoint policy, acceptance tests
+- [Spektacular stage runner](/docs/hive/operations/automation-and-review/spektacular-stage-runner) — the full contract, receipt shape and fake-CLI scenarios
+- [Runs](https://github.com/hivecommons/hive/blob/v6/src/docs/runs.md) — `/api/runs`, checkpoint policy, acceptance tests
 - [Work sources](/docs/hive/work-sources) — `run_stages: true` and the `<repo>!<runKey>:<stage>` key
 - [Spektacular (Spek) README](/docs/spektacular/readme) and [How to use Spek](/docs/spektacular/getting-started) — the CLI itself
