@@ -659,6 +659,40 @@ describe("introduceSpekStyle", () => {
     );
   });
 
+  it("keeps same-page fragments consistent with rewritten headings", () => {
+    const src = [
+      "[specify](#the-specification)",
+      "[reference-style][specification]",
+      "",
+      "[specification]: #the-specification",
+      "",
+      "## The specification",
+    ].join("\n");
+
+    expect(introduceSpekStyle("spektacular", "getting-started.md", src)).toBe(
+      [
+        "[specify](#the-spek)",
+        "[reference-style][spek]",
+        "",
+        "[spek]: #the-spek",
+        "",
+        "## The spek",
+      ].join("\n")
+    );
+  });
+
+  it("restores nested protected syntax without leaking sentinels", () => {
+    const src = [
+      "` unmatched before the fence",
+      "```text",
+      "Spektacular specification",
+      "```",
+      "unmatched after the fence `",
+    ].join("\n");
+
+    expect(introduceSpekStyle("spektacular", "readme.md", src)).toBe(src);
+  });
+
   it("warns when a style exception no longer matches upstream prose", () => {
     const out = introduceSpekStyle(
       "spektacular",

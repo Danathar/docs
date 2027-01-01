@@ -250,8 +250,12 @@ function protectSpekStyleSyntax(content: string): {
       .replace(/`{3,}[\s\S]*?`{3,}/g, protect)
       .replace(/~{3,}[\s\S]*?~{3,}/g, protect)
       .replace(/(`+)(?!`)[\s\S]*?\1/g, protect)
-      .replace(/\]\((?:\\.|[^)])*\)/g, protect)
-      .replace(/^\s*\[[^\]]+\]:\s+\S+/gm, protect),
+      .replace(/\]\((?:\\.|[^)])*\)/g, match =>
+        match.startsWith("](#") ? match : protect(match)
+      )
+      .replace(/^\s*\[[^\]]+\]:\s+\S+/gm, match =>
+        /^\s*\[[^\]]+\]:\s+#/.test(match) ? match : protect(match)
+      ),
     protectedValues,
   };
 }
@@ -297,7 +301,7 @@ export function introduceSpekStyle(
       match.endsWith("s") ? "speks" : "spek"
     );
 
-  for (let index = 0; index < syntax.protectedValues.length; index += 1) {
+  for (let index = syntax.protectedValues.length - 1; index >= 0; index -= 1) {
     result = result.replace(
       new RegExp(`\u0000SPEK_STYLE_${index}\u0000`, "g"),
       () => syntax.protectedValues[index]
